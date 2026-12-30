@@ -1,0 +1,1298 @@
+/* =====================================================================
+   White & Pastel Pink Confession Theme — Smooth OKLCH Gradients & Motion
+   ===================================================================== */
+
+:root {
+  --bg-milk: #fff9fb;
+  --bg-blush: #ffe6ef;
+  --bg-rose: #ffd4e5;
+  --card-bg: rgba(255, 255, 255, 0.9);
+  --card-border: rgba(255, 143, 185, 0.38);
+
+  --pink-50: #fff1f6;
+  --pink-100: #ffe0ec;
+  --pink-200: #ffc0d8;
+  --pink-300: #ff94bd;
+  --pink-400: #ff69a2;
+  --pink-500: #f24a89;
+  --pink-600: #d93674;
+
+  --ink-deep: #5e223d;
+  --ink-soft: #965b75;
+  --ink-muted: #b68098;
+
+  --shadow-card:
+    0 24px 60px rgba(242, 74, 137, 0.14),
+    0 6px 20px rgba(255, 148, 189, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  --shadow-yes:
+    0 12px 26px rgba(242, 74, 137, 0.34),
+    0 3px 8px rgba(242, 74, 137, 0.2),
+    inset 0 1px 1px rgba(255, 255, 255, 0.55);
+  --shadow-no:
+    0 6px 16px rgba(217, 54, 116, 0.1);
+
+  --radius-card: 34px;
+  --radius-pill: 999px;
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  height: 100%;
+  min-height: 100svh;
+}
+
+body {
+  font-family: "Mali", "Prompt", system-ui, -apple-system, sans-serif;
+  color: var(--ink-deep);
+  background:
+    radial-gradient(1000px 600px at 15% 12%, #ffe3ee 0%, transparent 60%),
+    radial-gradient(900px 650px at 88% 85%, #ffd9e8 0%, transparent 58%),
+    linear-gradient(160deg, #ffffff 0%, #fff4f8 50%, #ffeaf2 100%);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  position: relative;
+}
+
+@supports (background: linear-gradient(in oklch, white, pink)) {
+  body {
+    background:
+      radial-gradient(1000px 600px at 15% 12%, #ffe3ee 0%, transparent 60%),
+      radial-gradient(900px 650px at 88% 85%, #ffd9e8 0%, transparent 58%),
+      linear-gradient(160deg in oklch, #ffffff 0%, #fff4f8 52%, #ffe6f0 100%);
+  }
+}
+
+/* Soft dreamy moving clouds */
+.bg-clouds {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.cloud {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(55px);
+  opacity: 0.65;
+  will-change: transform;
+  animation: drift 18s ease-in-out infinite alternate;
+}
+
+.cloud-1 {
+  width: 340px;
+  height: 340px;
+  background: #ffd1e4;
+  transform: translate3d(-8vw, -6vh, 0);
+}
+
+.cloud-2 {
+  width: 420px;
+  height: 420px;
+  right: -120px;
+  bottom: -100px;
+  background: #ffc8de;
+  animation-duration: 22s;
+  animation-delay: -5s;
+}
+
+.cloud-3 {
+  width: 260px;
+  height: 260px;
+  left: 60%;
+  top: 12%;
+  background: #ffffff;
+  opacity: 0.9;
+  animation-duration: 15s;
+  animation-delay: -3s;
+}
+
+@keyframes drift {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  100% {
+    transform: translate3d(28px, 22px, 0) scale(1.06);
+  }
+}
+
+/* Ambient floating hearts layer */
+.floating-hearts {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.ambient-heart {
+  position: absolute;
+  bottom: -40px;
+  color: var(--pink-300);
+  opacity: 0;
+  will-change: transform, opacity;
+  animation: floatUp linear forwards;
+}
+
+@keyframes floatUp {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0) scale(0.7) rotate(-10deg);
+  }
+  15% {
+    opacity: var(--max-opacity, 0.5);
+  }
+  85% {
+    opacity: var(--max-opacity, 0.45);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--drift-x, 24px), -108vh, 0) scale(1.1) rotate(14deg);
+  }
+}
+
+/* Burst hearts (on kiss / Yes click) */
+.burst-heart {
+  position: fixed;
+  pointer-events: none;
+  z-index: 40;
+  will-change: transform, opacity;
+  animation: burstFly 1.1s var(--ease-soft) forwards;
+}
+
+@keyframes burstFly {
+  0% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(0.5);
+  }
+  30% {
+    opacity: 1;
+    transform: translate3d(calc(var(--bx) * 0.45), calc(var(--by) * 0.45), 0) scale(1.15);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--bx), calc(var(--by) - 36px), 0) scale(0.85) rotate(var(--br, 18deg));
+  }
+}
+
+/* Top corner utility controls */
+.top-controls {
+  position: fixed;
+  top: 18px;
+  right: 18px;
+  display: flex;
+  gap: 10px;
+  z-index: 20;
+}
+
+.icon-btn {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 143, 185, 0.4);
+  background: rgba(255, 255, 255, 0.82);
+  backdrop-filter: blur(10px);
+  color: var(--pink-500);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(242, 74, 137, 0.12);
+  transition: transform 0.25s var(--ease-spring), background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.icon-btn:hover {
+  transform: translate3d(0, -2px, 0) scale(1.06);
+  background: #ffffff;
+  box-shadow: 0 10px 24px rgba(242, 74, 137, 0.2);
+}
+
+.icon-btn:active {
+  transform: scale(0.95);
+}
+
+/* Main stage */
+.stage {
+  position: relative;
+  z-index: 2;
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px 18px;
+}
+
+/* Main dreamy card */
+.card {
+  position: relative;
+  width: 100%;
+  max-width: 520px;
+  background: var(--card-bg);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 2px solid var(--card-border);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+  padding: 34px 28px 28px;
+  text-align: center;
+  overflow: visible;
+  transform: translate3d(0, 0, 0);
+  transition: transform 0.4s var(--ease-spring), opacity 0.35s ease, border-color 0.35s ease;
+}
+
+.card.is-sad {
+  border-color: rgba(244, 160, 192, 0.45);
+}
+
+.card.is-scan .gif-frame {
+  display: none;
+}
+
+/* Ambient mood particles (teardrops on sad/pout, warm sparkles on only_you) */
+.mood-particles {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.mood-overlay {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0;
+  transition: opacity 0.6s ease;
+  background: radial-gradient(circle at 50% 42%, rgba(214, 224, 255, 0.34), rgba(244, 200, 224, 0.44) 72%);
+}
+
+body.mood-really-no .mood-overlay {
+  opacity: 0.7;
+}
+
+body.mood-why .mood-overlay {
+  opacity: 1;
+  background: radial-gradient(circle at 50% 42%, rgba(202, 214, 255, 0.42), rgba(238, 192, 220, 0.56) 72%);
+}
+
+body.mood-only-you .mood-overlay {
+  opacity: 1;
+  background:
+    radial-gradient(640px 520px at 50% 45%, rgba(255, 196, 221, 0.52) 0%, transparent 72%),
+    radial-gradient(900px 700px at 50% 100%, rgba(255, 222, 236, 0.55) 0%, transparent 65%);
+}
+
+.mood-drop {
+  position: absolute;
+  top: -36px;
+  opacity: 0;
+  will-change: transform, opacity;
+  animation: tearFall linear forwards;
+}
+
+@keyframes tearFall {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0) scale(0.75);
+  }
+  12% {
+    opacity: 0.7;
+  }
+  85% {
+    opacity: 0.55;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--drop-x, 10px), 108vh, 0) scale(1);
+  }
+}
+
+.mood-spark {
+  position: absolute;
+  bottom: -24px;
+  opacity: 0;
+  will-change: transform, opacity;
+  animation: sparkRise ease-in-out forwards;
+}
+
+@keyframes sparkRise {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0) scale(0.5) rotate(0deg);
+  }
+  20% {
+    opacity: 0.9;
+  }
+  80% {
+    opacity: 0.75;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--spark-x, 22px), -106vh, 0) scale(1.25) rotate(160deg);
+  }
+}
+
+/* Cute mood sticker badge tucked on GIF frame */
+.mood-sticker {
+  position: absolute;
+  right: -12px;
+  bottom: -8px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 2px solid var(--pink-200);
+  box-shadow: 0 8px 18px rgba(242, 74, 137, 0.18);
+  display: grid;
+  place-items: center;
+  z-index: 5;
+  animation: stickerBob 2.4s ease-in-out infinite;
+}
+
+.card.is-sad-really .mood-sticker {
+  border-color: #b7d7f7;
+  box-shadow: 0 8px 18px rgba(105, 165, 232, 0.22);
+}
+
+.card.is-sad-why .mood-sticker {
+  border-color: #a9c7f2;
+  box-shadow: 0 8px 18px rgba(105, 145, 220, 0.26);
+}
+
+.card.is-only-you .mood-sticker {
+  border-color: var(--pink-300);
+  box-shadow: 0 10px 22px rgba(242, 74, 137, 0.28);
+}
+
+@keyframes stickerBob {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(-6deg) scale(1);
+  }
+  50% {
+    transform: translate3d(0, -6px, 0) rotate(6deg) scale(1.08);
+  }
+}
+
+/* Card playful emotional entrance wobble */
+.card.is-sad-wobble {
+  animation: sadWobble 0.62s var(--ease-soft);
+}
+
+@keyframes sadWobble {
+  0% { transform: translate3d(0, 0, 0) rotate(0deg); }
+  20% { transform: translate3d(-7px, 0, 0) rotate(-1.2deg); }
+  40% { transform: translate3d(6px, 0, 0) rotate(1deg); }
+  60% { transform: translate3d(-4px, 0, 0) rotate(-0.6deg); }
+  80% { transform: translate3d(3px, 0, 0) rotate(0.4deg); }
+  100% { transform: translate3d(0, 0, 0) rotate(0deg); }
+}
+
+.card.is-sad-why .gif-frame {
+  border-color: #b9cff2;
+  animation: poutTremble 2.8s ease-in-out infinite;
+}
+
+.card.is-sad-really .gif-frame {
+  border-color: #c6d9f5;
+}
+
+@keyframes poutTremble {
+  0%, 84%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); }
+  88% { transform: translate3d(-3px, 0, 0) rotate(-1.4deg); }
+  92% { transform: translate3d(3px, 0, 0) rotate(1.4deg); }
+  96% { transform: translate3d(-2px, 0, 0) rotate(-0.8deg); }
+}
+
+.card.is-only-you {
+  padding-bottom: 48px;
+  border-color: rgba(255, 118, 172, 0.65);
+  box-shadow:
+    0 28px 72px rgba(242, 74, 137, 0.25),
+    0 0 0 8px rgba(255, 224, 236, 0.62),
+    inset 0 1px 0 #ffffff;
+}
+
+.card.is-only-you .gif-frame {
+  border-style: solid;
+  border-color: var(--pink-300);
+  box-shadow:
+    0 16px 36px rgba(242, 74, 137, 0.22),
+    0 0 0 5px rgba(255, 224, 236, 0.45);
+}
+
+/* Interactive promise pills on final 'only_you' screen */
+.promise-pills {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin: 4px auto 10px;
+  max-width: 420px;
+}
+
+.promise-pill {
+  appearance: none;
+  border: 1.5px solid var(--pink-200);
+  background: linear-gradient(180deg, #ffffff 0%, #fff2f7 100%);
+  color: var(--pink-600);
+  font-family: "Prompt", "Mali", sans-serif;
+  font-size: 0.82rem;
+  font-weight: 500;
+  padding: 5px 12px;
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  box-shadow: 0 6px 14px rgba(242, 74, 137, 0.1);
+  transition: transform 0.25s var(--ease-spring), border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.promise-pill:hover {
+  transform: translate3d(0, -2px, 0) scale(1.06);
+  border-color: var(--pink-300);
+  background: #fff0f6;
+}
+
+.promise-pill:active {
+  transform: scale(0.95);
+}
+
+.promise-pill.is-tapped {
+  background: linear-gradient(135deg, #ff85b3 0%, #f24a89 100%);
+  border-color: transparent;
+  color: #ffffff;
+}
+
+/* Sparkle halo around hero "เป็น" button */
+.yes-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hero-sparkle {
+  position: absolute;
+  pointer-events: none;
+  opacity: 0;
+  z-index: 4;
+  transition: opacity 0.3s ease;
+}
+
+.hero-sparkle-1 {
+  top: -10px;
+  right: -12px;
+}
+
+.hero-sparkle-2 {
+  bottom: -8px;
+  left: -12px;
+}
+
+.card.is-only-you .hero-sparkle {
+  opacity: 1;
+  animation: twinkle 2.1s ease-in-out infinite;
+}
+
+.card.is-only-you .hero-sparkle-2 {
+  animation-delay: -0.9s;
+}
+
+/* Soft trembling shake on "ไม่เป็น" hover in sad/why pages */
+.card.is-sad .btn-no:hover {
+  animation: shyJitter 0.38s ease-in-out;
+}
+
+@keyframes shyJitter {
+  0%, 100% { transform: translate3d(var(--tx, 0px), var(--ty, 0px), 0) scale(var(--no-scale, 1)); }
+  25% { transform: translate3d(calc(var(--tx, 0px) - 3px), var(--ty, 0px), 0) scale(var(--no-scale, 1)); }
+  50% { transform: translate3d(calc(var(--tx, 0px) + 3px), var(--ty, 0px), 0) scale(var(--no-scale, 1)); }
+  75% { transform: translate3d(calc(var(--tx, 0px) - 2px), var(--ty, 0px), 0) scale(var(--no-scale, 1)); }
+}
+
+/* Subtle broken-heart burst particle on click */
+.sad-pop {
+  position: fixed;
+  pointer-events: none;
+  z-index: 40;
+  will-change: transform, opacity;
+  animation: sadPopFly 0.9s var(--ease-soft) forwards;
+}
+
+@keyframes sadPopFly {
+  0% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(0.7);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--sx), var(--sy), 0) scale(1.05) rotate(var(--sr, 18deg));
+  }
+}
+
+.card.is-love {
+  max-width: 550px;
+  padding: 24px 26px 20px;
+  border-color: rgba(255, 105, 162, 0.55);
+  box-shadow:
+    0 28px 70px rgba(242, 74, 137, 0.24),
+    0 0 0 6px rgba(255, 224, 236, 0.55),
+    inset 0 1px 0 #ffffff;
+}
+
+.card.is-transitioning {
+  opacity: 0;
+  transform: translate3d(0, 14px, 0) scale(0.96);
+}
+
+/* Decorative sparkles */
+.sparkle {
+  position: absolute;
+  pointer-events: none;
+  animation: twinkle 3.2s ease-in-out infinite;
+}
+
+.sparkle-tl {
+  top: -12px;
+  left: 24px;
+}
+
+.sparkle-tr {
+  top: 18px;
+  right: -8px;
+  animation-delay: -1.4s;
+}
+
+@keyframes twinkle {
+  0%, 100% {
+    opacity: 0.65;
+    transform: scale(0.9) rotate(0deg);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.18) rotate(12deg);
+  }
+}
+
+/* Badge pill */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 14px;
+  border-radius: var(--radius-pill);
+  background: var(--pink-50);
+  border: 1px solid var(--pink-200);
+  color: var(--pink-500);
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-bottom: 14px;
+}
+
+.badge-heart {
+  animation: heartbeat 1.8s ease-in-out infinite;
+}
+
+@keyframes heartbeat {
+  0%, 100% { transform: scale(1); }
+  18% { transform: scale(1.22); }
+  36% { transform: scale(1); }
+  52% { transform: scale(1.14); }
+}
+
+/* Cute sticker GIF frame */
+.gif-frame {
+  position: relative;
+  width: 224px;
+  height: 224px;
+  margin: 0 auto 20px;
+  padding: 10px;
+  background: #ffffff;
+  border-radius: 28px;
+  border: 2px dashed var(--pink-200);
+  box-shadow:
+    0 14px 30px rgba(242, 74, 137, 0.14),
+    0 4px 10px rgba(255, 192, 216, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.38s var(--ease-spring), border-color 0.3s ease;
+}
+
+.gif-frame:hover {
+  transform: rotate(-1.5deg) scale(1.03);
+}
+
+.card.is-love .gif-frame {
+  width: 212px;
+  height: 212px;
+  margin-bottom: 14px;
+  border-style: solid;
+  border-color: var(--pink-300);
+}
+
+.gif-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 18px;
+  background: #ffffff;
+  user-select: none;
+}
+
+/* Little pastel washi tape corners */
+.tape {
+  position: absolute;
+  width: 44px;
+  height: 14px;
+  background: rgba(255, 192, 216, 0.72);
+  border-radius: 4px;
+  box-shadow: 0 2px 6px rgba(242, 74, 137, 0.12);
+  pointer-events: none;
+}
+
+.tape-left {
+  top: -7px;
+  left: 16px;
+  transform: rotate(-14deg);
+}
+
+.tape-right {
+  top: -7px;
+  right: 16px;
+  transform: rotate(14deg);
+}
+
+/* Text */
+.text-block {
+  margin-bottom: 14px;
+}
+
+.title {
+  font-size: clamp(1.7rem, 5.2vw, 2.25rem);
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  color: var(--ink-deep);
+  margin-bottom: 8px;
+}
+
+.card.is-love .title {
+  background: linear-gradient(120deg, #e13275, #ff6ea7, #f24a89);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.subtitle {
+  font-family: "Prompt", "Mali", sans-serif;
+  font-size: clamp(0.96rem, 2.6vw, 1.05rem);
+  line-height: 1.6;
+  color: var(--ink-soft);
+  max-width: 390px;
+  margin: 0 auto;
+}
+
+/* Playful hint bubble */
+.hint-bubble {
+  display: inline-block;
+  margin: 4px auto 8px;
+  padding: 6px 14px;
+  background: #fff0f6;
+  border: 1px solid #ffc0d8;
+  border-radius: 999px;
+  color: var(--pink-600);
+  font-size: 0.88rem;
+  font-weight: 500;
+  animation: popIn 0.35s var(--ease-spring) forwards;
+}
+
+@keyframes popIn {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 6px, 0) scale(0.85);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+/* Button arena */
+.actions {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 16px;
+  min-height: 118px;
+  padding: 16px 8px 18px;
+  margin-top: 6px;
+  flex-wrap: wrap;
+}
+
+.btn {
+  appearance: none;
+  font-family: "Mali", "Prompt", sans-serif;
+  font-weight: 700;
+  border-radius: var(--radius-pill);
+  border: none;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    transform 0.32s var(--ease-spring),
+    box-shadow 0.25s ease,
+    background 0.25s ease,
+    opacity 0.25s ease;
+}
+
+.btn:focus-visible {
+  outline: 3px solid var(--pink-300);
+  outline-offset: 3px;
+}
+
+.btn-yes {
+  padding: var(--yes-pad-y, 14px) var(--yes-pad-x, 38px);
+  font-size: var(--yes-font, 1.18rem);
+  color: #ffffff;
+  background: linear-gradient(135deg, #ff7bb0 0%, #f24a89 100%);
+  box-shadow: var(--shadow-yes);
+  transform: scale(var(--yes-scale, 1));
+  transform-origin: center;
+  z-index: 3;
+}
+
+.btn-yes.is-hero-yes {
+  min-width: 220px;
+  padding: 18px 46px;
+  font-size: 1.42rem;
+  box-shadow:
+    0 18px 40px rgba(242, 74, 137, 0.46),
+    0 0 0 8px rgba(255, 214, 230, 0.72),
+    inset 0 1px 1px rgba(255, 255, 255, 0.6);
+}
+
+.btn-yes:hover {
+  transform: scale(calc(var(--yes-scale, 1) * 1.07)) translate3d(0, -2px, 0);
+  box-shadow:
+    0 16px 32px rgba(242, 74, 137, 0.42),
+    0 4px 12px rgba(242, 74, 137, 0.25);
+}
+
+.btn-yes:active {
+  transform: scale(calc(var(--yes-scale, 1) * 0.96));
+}
+
+.btn-yes.is-glowing {
+  animation: yesPulse 1.9s ease-in-out infinite;
+}
+
+@keyframes yesPulse {
+  0%, 100% {
+    box-shadow:
+      0 12px 26px rgba(242, 74, 137, 0.34),
+      0 0 0 0 rgba(255, 105, 162, 0.42);
+  }
+  50% {
+    box-shadow:
+      0 16px 34px rgba(242, 74, 137, 0.46),
+      0 0 0 12px rgba(255, 105, 162, 0);
+  }
+}
+
+.btn-no {
+  padding: 13px 30px;
+  font-size: 1.04rem;
+  color: var(--pink-600);
+  background: #ffffff;
+  border: 2px solid var(--pink-200);
+  box-shadow: var(--shadow-no);
+  transform: translate3d(var(--tx, 0px), var(--ty, 0px), 0) scale(var(--no-scale, 1));
+  z-index: 4;
+}
+
+.btn-no:hover {
+  background: var(--pink-50);
+  border-color: var(--pink-300);
+  transform: translate3d(var(--tx, 0px), calc(var(--ty, 0px) - 2px), 0) scale(var(--no-scale, 1));
+}
+
+.btn-no:active {
+  transform: translate3d(var(--tx, 0px), var(--ty, 0px), 0) scale(calc(var(--no-scale, 1) * 0.94));
+}
+
+.btn-no.is-shy-final {
+  font-size: 0.92rem;
+  padding: 10px 20px;
+  color: var(--ink-muted);
+  border-style: dashed;
+  border-color: var(--pink-200);
+  background: rgba(255, 255, 255, 0.72);
+  opacity: 0.85;
+}
+
+/* Final "only_you" screen: "ไม่เป็น" shyly hides near the bottom-right corner */
+.btn-no.is-hiding {
+  position: absolute;
+  right: 12px;
+  bottom: 10px;
+  padding: 5px 12px;
+  font-size: 0.74rem;
+  font-weight: 500;
+  color: #c994ac;
+  background: rgba(255, 255, 255, 0.62);
+  border: 1px dashed rgba(255, 173, 206, 0.7);
+  box-shadow: none;
+  opacity: 0.34;
+  transform: translate3d(var(--hide-x, 0px), var(--hide-y, 0px), 0) rotate(-4deg) scale(0.86);
+  z-index: 2;
+}
+
+.btn-no.is-hiding:hover {
+  opacity: 0.62;
+  background: rgba(255, 241, 246, 0.9);
+  transform: translate3d(var(--hide-x, 0px), calc(var(--hide-y, 0px) - 2px), 0) rotate(-2deg) scale(0.9);
+}
+
+.btn-no.is-dodging {
+  /* Smooth playful slide via transform only */
+  transition: transform 0.34s var(--ease-spring), background-color 0.2s ease, border-color 0.2s ease;
+}
+
+/* Stage 1: Loading bar */
+.loading-box {
+  margin: 14px auto 4px;
+  width: 100%;
+  max-width: 310px;
+}
+
+.loading-track {
+  position: relative;
+  height: 14px;
+  border-radius: var(--radius-pill);
+  background: var(--pink-50);
+  border: 1.5px solid var(--pink-200);
+  overflow: hidden;
+  box-shadow: inset 0 2px 6px rgba(242, 74, 137, 0.08);
+}
+
+.loading-fill {
+  height: 100%;
+  width: 100%;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(90deg, #ffadc9 0%, #ff69a2 55%, #f24a89 100%);
+  transform-origin: left center;
+  transform: scaleX(0);
+  transition: transform 0.14s linear;
+  will-change: transform;
+}
+
+.loading-meta {
+  margin-top: 10px;
+  font-family: "Prompt", "Mali", sans-serif;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--pink-600);
+}
+
+/* Stage 2: Intro next button */
+.intro-box {
+  margin: 18px auto 6px;
+}
+
+.btn-next {
+  padding: 14px 34px;
+  font-size: 1.08rem;
+  color: #ffffff;
+  background: linear-gradient(135deg, #ff85b3 0%, #f24a89 100%);
+  box-shadow: var(--shadow-yes);
+  animation: yesPulse 2.2s ease-in-out infinite;
+}
+
+.btn-next:hover {
+  transform: translate3d(0, -2px, 0) scale(1.06);
+}
+
+.btn-next:active {
+  transform: scale(0.96);
+}
+
+/* Stage 3: Sincerity fingerprint scanner */
+.scan-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  margin: 12px auto 6px;
+}
+
+.fingerprint-pad {
+  position: relative;
+  width: 136px;
+  height: 136px;
+  border-radius: 50%;
+  border: none;
+  background:
+    radial-gradient(circle at 35% 28%, #ffffff 0%, #fff0f6 65%, #ffe0ec 100%);
+  color: var(--pink-400);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  overflow: hidden;
+  box-shadow:
+    0 16px 34px rgba(242, 74, 137, 0.18),
+    inset 0 2px 10px rgba(255, 255, 255, 0.95);
+  transition: transform 0.3s var(--ease-spring), box-shadow 0.3s ease, color 0.3s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.fingerprint-pad:hover {
+  transform: scale(1.05);
+  box-shadow:
+    0 20px 40px rgba(242, 74, 137, 0.25),
+    inset 0 2px 10px rgba(255, 255, 255, 0.95);
+}
+
+.fingerprint-pad:active {
+  transform: scale(0.96);
+}
+
+.fingerprint-pad.is-scanning {
+  color: var(--pink-500);
+  box-shadow:
+    0 0 0 8px rgba(255, 192, 216, 0.45),
+    0 18px 38px rgba(242, 74, 137, 0.28);
+}
+
+.fingerprint-pad.is-complete {
+  color: #ffffff;
+  background: linear-gradient(135deg, #ff85b3 0%, #f24a89 100%);
+  box-shadow:
+    0 0 0 10px rgba(255, 214, 230, 0.65),
+    0 18px 40px rgba(242, 74, 137, 0.36);
+}
+
+.fingerprint-pad.is-complete .fingerprint-icon {
+  opacity: 0;
+  transform: scale(0.65);
+}
+
+.scan-ring {
+  position: absolute;
+  inset: 2px;
+  width: calc(100% - 4px);
+  height: calc(100% - 4px);
+  transform: rotate(-90deg);
+  pointer-events: none;
+}
+
+.scan-ring-bg {
+  fill: none;
+  stroke: rgba(255, 192, 216, 0.45);
+  stroke-width: 6;
+}
+
+.scan-ring-progress {
+  fill: none;
+  stroke: var(--pink-500);
+  stroke-width: 6;
+  stroke-linecap: round;
+  stroke-dasharray: 370.7;
+  stroke-dashoffset: 370.7;
+  transition: stroke-dashoffset 0.08s linear;
+}
+
+.fingerprint-icon {
+  position: relative;
+  z-index: 2;
+  transition: opacity 0.25s ease, transform 0.3s var(--ease-spring), filter 0.25s ease;
+}
+
+.fingerprint-pad.is-scanning .fingerprint-icon {
+  filter: drop-shadow(0 0 8px rgba(242, 74, 137, 0.5));
+}
+
+/* Sweeping glowing scanner beam (transform only!) */
+.scan-beam {
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  top: 50%;
+  height: 4px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, transparent 0%, #ff5c97 20%, #ffffff 50%, #ff5c97 80%, transparent 100%);
+  box-shadow:
+    0 0 12px 3px rgba(255, 105, 162, 0.85),
+    0 0 24px 6px rgba(255, 148, 189, 0.55);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 3;
+  transform: translate3d(0, -46px, 0);
+  will-change: transform, opacity;
+}
+
+.fingerprint-pad.is-scanning .scan-beam {
+  opacity: 1;
+  animation: beamSweep 0.95s ease-in-out infinite alternate;
+}
+
+@keyframes beamSweep {
+  0% {
+    transform: translate3d(0, -44px, 0);
+  }
+  100% {
+    transform: translate3d(0, 44px, 0);
+  }
+}
+
+.scan-done-badge {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: #ffffff;
+  z-index: 4;
+  animation: popIn 0.35s var(--ease-spring) forwards;
+}
+
+.scan-status-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.scan-percent {
+  font-size: 1.55rem;
+  font-weight: 700;
+  color: var(--pink-500);
+  font-variant-numeric: tabular-nums;
+}
+
+.scan-status {
+  font-family: "Prompt", "Mali", sans-serif;
+  font-size: 0.94rem;
+  color: var(--ink-soft);
+}
+
+.scan-bar-track {
+  width: 100%;
+  max-width: 260px;
+  height: 9px;
+  border-radius: var(--radius-pill);
+  background: var(--pink-50);
+  border: 1px solid var(--pink-200);
+  overflow: hidden;
+}
+
+.scan-bar-fill {
+  width: 100%;
+  height: 100%;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(90deg, #ffadc9 0%, #f24a89 100%);
+  transform-origin: left center;
+  transform: scaleX(0);
+  transition: transform 0.08s linear;
+  will-change: transform;
+}
+
+/* Love page extras */
+.love-extras {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  margin-top: 6px;
+}
+
+.love-letter {
+  width: 100%;
+  background: linear-gradient(180deg, #fff5f9 0%, #ffffff 100%);
+  border: 1.5px solid var(--pink-200);
+  border-radius: 20px;
+  padding: 14px 18px;
+  font-family: "Prompt", "Mali", sans-serif;
+  font-size: 0.94rem;
+  line-height: 1.6;
+  color: var(--ink-deep);
+  box-shadow: inset 0 2px 10px rgba(255, 192, 216, 0.22);
+}
+
+.love-letter .signature {
+  display: block;
+  margin-top: 10px;
+  font-family: "Mali", cursive;
+  font-weight: 600;
+  color: var(--pink-500);
+  font-size: 0.98rem;
+}
+
+.btn-kiss {
+  padding: 12px 26px;
+  font-size: 1rem;
+  color: #ffffff;
+  background: linear-gradient(135deg, #ff85b3 0%, #f24a89 100%);
+  box-shadow: var(--shadow-yes);
+}
+
+.btn-kiss:hover {
+  transform: translate3d(0, -2px, 0) scale(1.05);
+}
+
+.btn-kiss:active {
+  transform: scale(0.95);
+}
+
+.heart-counter {
+  font-family: "Prompt", "Mali", sans-serif;
+  font-size: 0.9rem;
+  color: var(--pink-600);
+  font-weight: 500;
+}
+
+.text-link {
+  appearance: none;
+  border: none;
+  background: none;
+  font-family: "Prompt", "Mali", sans-serif;
+  font-size: 0.88rem;
+  color: var(--ink-muted);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  cursor: pointer;
+  padding: 4px 8px;
+  transition: color 0.2s ease;
+}
+
+.text-link:hover {
+  color: var(--pink-500);
+}
+
+/* Progress dots */
+.dots {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 24px;
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--pink-100);
+  transition: transform 0.3s var(--ease-spring), background-color 0.3s ease, width 0.3s var(--ease-soft);
+}
+
+.dot.is-active {
+  width: 24px;
+  border-radius: 999px;
+  background: var(--pink-400);
+}
+
+.dot.is-visited {
+  background: var(--pink-200);
+}
+
+/* Confetti canvas */
+#confettiCanvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 30;
+}
+
+/* Respect [hidden] unconditionally */
+[hidden] {
+  display: none !important;
+}
+
+/* Mobile refinements */
+@media (max-width: 480px) {
+  .stage {
+    padding: 66px 14px 20px;
+  }
+
+  .card {
+    padding: 26px 18px 22px;
+    border-radius: 28px;
+  }
+
+  .gif-frame {
+    width: 184px;
+    height: 184px;
+  }
+
+  .card.is-love .gif-frame {
+    width: 192px;
+    height: 192px;
+  }
+
+  .actions {
+    gap: 12px;
+    min-height: 108px;
+  }
+
+  .btn-yes {
+    padding: 13px 32px;
+    font-size: 1.1rem;
+  }
+
+  .btn-no {
+    padding: 12px 24px;
+    font-size: 0.98rem;
+  }
+
+  .top-controls {
+    top: 12px;
+    right: 14px;
+  }
+}
+
+/* Accessibility: Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .cloud,
+  .ambient-heart,
+  .mood-drop,
+  .mood-spark,
+  .mood-sticker,
+  .sparkle,
+  .hero-sparkle,
+  .badge-heart,
+  .btn-yes.is-glowing,
+  .btn-next,
+  .card.is-sad-wobble,
+  .card.is-sad-why .gif-frame,
+  .card.is-sad .btn-no:hover,
+  .fingerprint-pad.is-scanning .scan-beam {
+    animation: none !important;
+  }
+
+  .card,
+  .btn,
+  .gif-frame,
+  .dot,
+  .mood-overlay,
+  .loading-fill,
+  .scan-bar-fill {
+    transition-duration: 0.01ms !important;
+  }
+}
