@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>เป็นแฟนกับเค้าได้มั้ย? 💗</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Mali:wght@400;500;600;700&family=Prompt:wght@300;400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Ambient soft pastel background -->
+  <div class="bg-clouds" aria-hidden="true">
+    <div class="cloud cloud-1"></div>
+    <div class="cloud cloud-2"></div>
+    <div class="cloud cloud-3"></div>
+  </div>
+  <div class="floating-hearts" id="floatingHearts" aria-hidden="true"></div>
+  <div class="mood-particles" id="moodParticles" aria-hidden="true"></div>
+  <div class="mood-overlay" aria-hidden="true"></div>
+
+  <!-- Top utility controls -->
+  <div class="top-controls">
+    <button
+      type="button"
+      class="icon-btn"
+      id="soundBtn"
+      title="เปิด/ปิดเสียงน่ารักๆ"
+      aria-label="เปิดหรือปิดเสียง"
+      aria-pressed="true"
+    >
+      <svg class="icon-sound-on" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M11 5L6 9H2v6h4l5 4V5z"></path>
+        <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+        <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+      </svg>
+      <svg class="icon-sound-off" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden>
+        <path d="M11 5L6 9H2v6h4l5 4V5z"></path>
+        <line x1="23" y1="9" x2="17" y2="15"></line>
+        <line x1="17" y1="9" x2="23" y2="15"></line>
+      </svg>
+    </button>
+    <button
+      type="button"
+      class="icon-btn"
+      id="resetBtn"
+      title="เริ่มใหม่ตั้งแต่หน้าแรก"
+      aria-label="เริ่มใหม่ตั้งแต่หน้าแรก"
+    >
+      <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M3 12a9 9 0 1 0 3-6.7L3 8"></path>
+        <path d="M3 3v5h5"></path>
+      </svg>
+    </button>
+  </div>
+
+  <!-- Main Stage -->
+  <main class="stage">
+    <section class="card" id="card" aria-live="polite">
+      <!-- Cute SVG decorative corners -->
+      <svg class="sparkle sparkle-tl" viewBox="0 0 28 28" width="24" height="24" aria-hidden="true">
+        <path d="M14 2C14.8 9.2 18.8 13.2 26 14C18.8 14.8 14.8 18.8 14 26C13.2 18.8 9.2 14.8 2 14C9.2 13.2 13.2 9.2 14 2Z" fill="#ff85b3"/>
+      </svg>
+      <svg class="sparkle sparkle-tr" viewBox="0 0 28 28" width="18" height="18" aria-hidden="true">
+        <path d="M14 2C14.8 9.2 18.8 13.2 26 14C18.8 14.8 14.8 18.8 14 26C13.2 18.8 9.2 14.8 2 14C9.2 13.2 13.2 9.2 14 2Z" fill="#ffb3cf"/>
+      </svg>
+
+      <!-- Tiny sticker pill -->
+      <div class="badge" id="badge">
+        <svg class="badge-heart" viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true">
+          <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+        </svg>
+        <span id="badgeText">โปรดรอสักครู่นะ</span>
+      </div>
+
+      <!-- Bugcat Capoo GIF sticker frame -->
+      <div class="gif-frame" id="gifFrame">
+        <div class="tape tape-left" aria-hidden="true"></div>
+        <div class="tape tape-right" aria-hidden="true"></div>
+        <img
+          id="capooGif"
+          src="assets/shy.gif"
+          alt="บัคแคตคาปูกำลังเตรียมเซอร์ไพรส์"
+          draggable="false"
+        />
+        <span class="mood-sticker" id="moodSticker" aria-hidden="true" hidden></span>
+      </div>
+
+      <!-- Dynamic heading & subtitle -->
+      <div class="text-block">
+        <h1 class="title" id="title">กำลังเตรียมอะไรบางอย่างให้เธออยู่เลยนะ</h1>
+        <p class="subtitle" id="subtitle">รอแป๊บเดียวน้า เค้าตั้งใจเตรียมไว้ให้เธอโดยเฉพาะเลย</p>
+      </div>
+
+      <!-- Stage 1: Loading extras -->
+      <div class="loading-box" id="loadingBox">
+        <div class="loading-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="loadingBar">
+          <div class="loading-fill" id="loadingFill"></div>
+        </div>
+        <p class="loading-meta" id="loadingMeta">กำลังโหลดหัวใจ 0%</p>
+      </div>
+
+      <!-- Stage 2: Intro button -->
+      <div class="intro-box" id="introBox" hidden>
+        <button type="button" class="btn btn-next" id="nextBtn">
+          <span>แตะเพื่อไปต่อ</span>
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+            <polyline points="12 5 19 12 12 19"></polyline>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Stage 3: Sincerity Fingerprint Scanner -->
+      <div class="scan-box" id="scanBox" hidden>
+        <button
+          type="button"
+          class="fingerprint-pad"
+          id="scanBtn"
+          aria-label="กดปุ่มลายนิ้วมือเพื่อสแกนความจริงใจ"
+        >
+          <!-- Progress ring -->
+          <svg class="scan-ring" viewBox="0 0 132 132" aria-hidden="true">
+            <circle class="scan-ring-bg" cx="66" cy="66" r="59"></circle>
+            <circle class="scan-ring-progress" id="scanRingProgress" cx="66" cy="66" r="59"></circle>
+          </svg>
+
+          <!-- Fingerprint ridges icon -->
+          <svg class="fingerprint-icon" viewBox="0 0 64 64" width="66" height="66" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 22a16 16 0 0 1 28 0"></path>
+            <path d="M12 31a21 21 0 0 1 2.4-9.8"></path>
+            <path d="M50 22a21 21 0 0 1 2 9"></path>
+            <path d="M22 28a10 10 0 0 1 20 0c0 9-1.5 16-6.5 23"></path>
+            <path d="M17 31c0-9.5 6.8-15 15-15s15 5.5 15 15c0 7.5-1.2 14.5-5 20.5"></path>
+            <path d="M27 29a5 5 0 0 1 10 0c0 7-2 13.5-6.5 19.5"></path>
+            <path d="M32 30c0 5.5-1.5 10.5-5 15.5"></path>
+            <path d="M22.5 34c-.3 4.8-2 9-5 13"></path>
+            <path d="M17.5 39c-.5 2.5-1.4 4.8-2.6 6.9"></path>
+            <path d="M47 37c-.4 3.5-1.2 7-2.6 10"></path>
+          </svg>
+
+          <!-- Sweeping scanner beam -->
+          <span class="scan-beam" id="scanBeam" aria-hidden="true"></span>
+          <!-- Success heart check overlay -->
+          <span class="scan-done-badge" id="scanDoneBadge" aria-hidden="true" hidden>
+            <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+          </span>
+        </button>
+
+        <div class="scan-status-wrap">
+          <p class="scan-percent" id="scanPercent">0%</p>
+          <p class="scan-status" id="scanStatus">แตะที่ลายนิ้วมือเพื่อเริ่มสแกนความจริงใจ</p>
+        </div>
+        <div class="scan-bar-track" aria-hidden="true">
+          <div class="scan-bar-fill" id="scanBarFill"></div>
+        </div>
+      </div>
+
+      <!-- Interactive toast hint (appears on ask dodges / final hiding plea) -->
+      <div class="hint-bubble" id="hintBubble" role="status" aria-live="polite" hidden></div>
+
+      <!-- Interactive promise stickers (shown only on 'only_you' screen) -->
+      <div class="promise-pills" id="promisePills" hidden>
+        <button type="button" class="promise-pill" data-msg="เค้าจะรักแค่เธอคนเดียวจริงๆ นะ">ใจเดียว 100%</button>
+        <button type="button" class="promise-pill" data-msg="ถ้างอนเมื่อไหร่ เค้าจะรีบง้อเลย">ง้อเก่งที่สุด</button>
+        <button type="button" class="promise-pill" data-msg="เหนื่อยเมื่อไหร่ หันมากอดเค้าได้เสมอ">พร้อมกอดเสมอ</button>
+      </div>
+
+      <!-- Choice arena (keeps dodging button strictly inside safe bounds) -->
+      <div class="actions" id="actions" hidden>
+        <div class="yes-wrap" id="yesWrap">
+          <svg class="hero-sparkle hero-sparkle-1" viewBox="0 0 28 28" width="20" height="20" aria-hidden="true">
+            <path d="M14 2C14.8 9.2 18.8 13.2 26 14C18.8 14.8 14.8 18.8 14 26C13.2 18.8 9.2 14.8 2 14C9.2 13.2 13.2 9.2 14 2Z" fill="#ff7bb0"/>
+          </svg>
+          <svg class="hero-sparkle hero-sparkle-2" viewBox="0 0 28 28" width="16" height="16" aria-hidden="true">
+            <path d="M14 2C14.8 9.2 18.8 13.2 26 14C18.8 14.8 14.8 18.8 14 26C13.2 18.8 9.2 14.8 2 14C9.2 13.2 13.2 9.2 14 2Z" fill="#ffb3cf"/>
+          </svg>
+          <button type="button" class="btn btn-yes" id="yesBtn">
+            <svg class="btn-icon" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
+              <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+            </svg>
+            <span id="yesText">เป็น</span>
+          </button>
+        </div>
+
+        <button type="button" class="btn btn-no" id="noBtn">
+          <span id="noText">ไม่เป็น</span>
+        </button>
+      </div>
+
+      <!-- Love confession extras (shown only on 'love' page) -->
+      <div class="love-extras" id="loveExtras" hidden>
+        <div class="love-letter">
+          <p>เค้าจะไม่ขอสัญญาว่าจะอยู่กับเธอไปนานๆ แต่เค้าจะทำให้เธอเห็นว่าเค้าพร้อมที่จะดูแลเธอ พร้อมซัพพอร์ต และจะเป็นเซฟโซนให้เธอเสมอ หันมาก็จะเจอเค้าพร้อมที่จะกอดเธอนะปีศาจหมู🐷👿</p>
+          <span class="signature">— จากคนที่รักเธอที่สุด</span>
+        </div>
+
+        <button type="button" class="btn btn-kiss" id="kissBtn">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+          </svg>
+          <span>ส่งหัวใจให้เค้าอีก</span>
+        </button>
+        <p class="heart-counter" id="heartCounter">ส่งหัวใจให้กันแล้ว 1 ดวง</p>
+
+        <button type="button" class="text-link" id="replayBtn">ดูหน้าแรกใหม่อีกครั้ง</button>
+      </div>
+
+      <!-- Subtle step dots (for question stages) -->
+      <div class="dots" id="dots" aria-hidden="true" hidden>
+        <span class="dot is-active" data-step="0"></span>
+        <span class="dot" data-step="1"></span>
+        <span class="dot" data-step="2"></span>
+        <span class="dot" data-step="3"></span>
+      </div>
+    </section>
+  </main>
+
+  <!-- Canvas confetti overlay (for love page) -->
+  <canvas id="confettiCanvas" aria-hidden="true"></canvas>
+
+  <script src="app.js"></script>
+</body>
+</html>
